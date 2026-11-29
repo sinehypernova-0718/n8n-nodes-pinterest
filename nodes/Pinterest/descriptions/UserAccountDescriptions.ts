@@ -666,10 +666,11 @@ export const userAccountFields: INodeProperties[] = [
 			{ name: 'Information Technology and Services', value: 'Information Technology and Services' },
 			{ name: 'Internet', value: 'Internet' },
 			{ name: 'Marketing and Advertising', value: 'Marketing and Advertising' },
+			{ name: 'None', value: '' },
 			{ name: 'Retail', value: 'Retail' },
 			{ name: 'Software Development', value: 'Software Development' },
 		],
-		default: 'Software Development',
+		default: '',
 		description: 'Filter by industry',
 		displayOptions: {
 			show: {

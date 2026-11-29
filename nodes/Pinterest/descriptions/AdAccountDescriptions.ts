@@ -434,7 +434,7 @@ export const adAccountFields: INodeProperties[] = [
 				displayName: 'Granularity',
 				name: 'granularity',
 				type: 'options',
-				options: ['TOTAL', 'DAY', 'HOUR', 'WEEKLY', 'MONTHLY'].map((value) => ({
+				options: ['TOTAL', 'DAY', 'HOUR', 'WEEK', 'MONTH'].map((value) => ({
 					name: value,
 					value,
 				})),
