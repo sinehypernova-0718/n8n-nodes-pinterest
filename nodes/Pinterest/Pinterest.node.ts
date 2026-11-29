@@ -9,6 +9,7 @@ import type {
 import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 import { PINTEREST_API_BASE_URL } from './constants';
 import {
+	adAccountFields,
 	boardFields,
 	entityHistoryFields,
 	mediaFields,
@@ -18,6 +19,20 @@ import {
 } from './descriptions';
 import { mapPinterestApiError } from './errors';
 import {
+	listAdAccountsRequest,
+	createAdAccountRequest,
+	getAdAccountRequest,
+	getAdAccountAnalyticsRequest,
+	getMmmReportRequest,
+	createMmmReportRequest,
+	getAnalyticsReportRequest,
+	createAnalyticsReportRequest,
+	getConversionProductReportRequest,
+	createConversionProductReportRequest,
+	deleteSandboxAdAccountDataRequest,
+	getAdAccountTargetingAnalyticsRequest,
+	listAdAccountTemplatesRequest,
+	createTemplateAnalyticsReportRequest,
 	addProductTagsRequest,
 	createBoardRequest,
 	createBoardSectionRequest,
@@ -68,6 +83,53 @@ import {
 	updatePinRequest,
 	uploadMediaVideo,
 } from './requests';
+
+type AdAccountPageBuilder = (
+	this: IExecuteFunctions,
+	itemIndex: number,
+	bookmark?: string,
+) => Promise<IHttpRequestOptions>;
+
+async function collectAdAccountPages(
+	this: IExecuteFunctions,
+	firstPageRequest: IHttpRequestOptions,
+	itemIndex: number,
+	buildPage: AdAccountPageBuilder,
+): Promise<IDataObject[]> {
+	const returnAll = this.getNodeParameter('returnAll', itemIndex, false) as boolean;
+	const limit = returnAll
+		? Number.POSITIVE_INFINITY
+		: (this.getNodeParameter('limit', itemIndex, 50) as number);
+	const collected: IDataObject[] = [];
+	const seenBookmarks = new Set<string>();
+	const initialBookmark = firstPageRequest.qs?.bookmark;
+	if (typeof initialBookmark === 'string' && initialBookmark !== '')
+		seenBookmarks.add(initialBookmark);
+	let requestOptions = firstPageRequest;
+	while (true) {
+		let response: IDataObject;
+		try {
+			response = (await this.helpers.httpRequestWithAuthentication.call(
+				this,
+				'pinterestOAuth2Api',
+				{
+					baseURL: PINTEREST_API_BASE_URL,
+					json: true,
+					...requestOptions,
+				},
+			)) as IDataObject;
+		} catch (error) {
+			throw mapPinterestApiError(error, { itemIndex });
+		}
+		if (Array.isArray(response?.items)) collected.push(...(response.items as IDataObject[]));
+		if (collected.length >= limit) break;
+		const bookmark = response?.bookmark;
+		if (typeof bookmark !== 'string' || bookmark === '' || seenBookmarks.has(bookmark)) break;
+		seenBookmarks.add(bookmark);
+		requestOptions = await buildPage.call(this, itemIndex, bookmark);
+	}
+	return returnAll ? collected : collected.slice(0, limit);
+}
 
 async function collectPinListPages(
 	this: IExecuteFunctions,
@@ -877,6 +939,10 @@ export class Pinterest implements INodeType {
 				noDataExpression: true,
 				options: [
 					{
+						name: 'Ad Account',
+						value: 'adAccount',
+					},
+					{
 						name: 'Board',
 						value: 'board',
 					},
@@ -904,6 +970,7 @@ export class Pinterest implements INodeType {
 				default: 'pin',
 			},
 			...pinFields,
+			...adAccountFields,
 			...boardFields,
 			...mediaFields,
 			...mediaLibraryFields,
@@ -924,6 +991,58 @@ export class Pinterest implements INodeType {
 				let requestOptions: IHttpRequestOptions | undefined;
 				let responseData: IDataObject | IDataObject[] | undefined;
 				switch (resource) {
+					case 'adAccount':
+						switch (operation) {
+							case 'list':
+								requestOptions = await listAdAccountsRequest.call(this, i);
+								break;
+							case 'create':
+								requestOptions = await createAdAccountRequest.call(this, i);
+								break;
+							case 'get':
+								requestOptions = await getAdAccountRequest.call(this, i);
+								break;
+							case 'getAnalytics':
+								requestOptions = await getAdAccountAnalyticsRequest.call(this, i);
+								break;
+							case 'getMmmReport':
+								requestOptions = await getMmmReportRequest.call(this, i);
+								break;
+							case 'createMmmReport':
+								requestOptions = await createMmmReportRequest.call(this, i);
+								break;
+							case 'getAnalyticsReport':
+								requestOptions = await getAnalyticsReportRequest.call(this, i);
+								break;
+							case 'createAnalyticsReport':
+								requestOptions = await createAnalyticsReportRequest.call(this, i);
+								break;
+							case 'getConversionProductReport':
+								requestOptions = await getConversionProductReportRequest.call(this, i);
+								break;
+							case 'createConversionProductReport':
+								requestOptions = await createConversionProductReportRequest.call(this, i);
+								break;
+							case 'deleteSandboxData':
+								requestOptions = await deleteSandboxAdAccountDataRequest.call(this, i);
+								break;
+							case 'getTargetingAnalytics':
+								requestOptions = await getAdAccountTargetingAnalyticsRequest.call(this, i);
+								break;
+							case 'listTemplates':
+								requestOptions = await listAdAccountTemplatesRequest.call(this, i);
+								break;
+							case 'createTemplateReport':
+								requestOptions = await createTemplateAnalyticsReportRequest.call(this, i);
+								break;
+							default:
+								throw new NodeOperationError(
+									this.getNode(),
+									`The Ad Account operation "${operation}" is not implemented yet`,
+									{ itemIndex: i },
+								);
+						}
+						break;
 					case 'pin':
 						switch (operation) {
 							case 'addProductTags':
@@ -1134,7 +1253,21 @@ export class Pinterest implements INodeType {
 						);
 					}
 
-					if (resource === 'pin' && operation === 'list') {
+					if (resource === 'adAccount' && operation === 'list') {
+						responseData = await collectAdAccountPages.call(
+							this,
+							requestOptions,
+							i,
+							listAdAccountsRequest,
+						);
+					} else if (resource === 'adAccount' && operation === 'listTemplates') {
+						responseData = await collectAdAccountPages.call(
+							this,
+							requestOptions,
+							i,
+							listAdAccountTemplatesRequest,
+						);
+					} else if (resource === 'pin' && operation === 'list') {
 						responseData = await collectPinListPages.call(this, requestOptions, i);
 					} else if (resource === 'board' && operation === 'list') {
 						responseData = await collectBoardListPages.call(this, requestOptions, i);

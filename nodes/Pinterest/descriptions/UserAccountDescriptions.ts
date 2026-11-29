@@ -642,7 +642,56 @@ export const userAccountFields: INodeProperties[] = [
 	// ----------------------------------
 	//  userAccount:listLinkedBusinesses
 	// ----------------------------------
-	// No parameters needed for this operation.
+	{
+		displayName: 'Ad Account ID',
+		name: 'ad_account_id',
+		type: 'string',
+		default: '',
+		description: 'Numeric ad account ID (up to 18 digits)',
+		displayOptions: {
+			show: {
+				resource: ['userAccount'],
+				operation: ['listLinkedBusinesses'],
+			},
+		},
+	},
+	{
+		displayName: 'Industry',
+		name: 'industry',
+		type: 'options',
+		options: [
+			{ name: 'E-Commerce', value: 'E-commerce' },
+			{ name: 'Financial Services', value: 'Financial Services' },
+			{ name: 'Higher Education', value: 'Higher Education' },
+			{ name: 'Information Technology and Services', value: 'Information Technology and Services' },
+			{ name: 'Internet', value: 'Internet' },
+			{ name: 'Marketing and Advertising', value: 'Marketing and Advertising' },
+			{ name: 'None', value: '' },
+			{ name: 'Retail', value: 'Retail' },
+			{ name: 'Software Development', value: 'Software Development' },
+		],
+		default: '',
+		description: 'Filter by industry',
+		displayOptions: {
+			show: {
+				resource: ['userAccount'],
+				operation: ['listLinkedBusinesses'],
+			},
+		},
+	},
+	{
+		displayName: 'Company Name',
+		name: 'company_name',
+		type: 'string',
+		default: '',
+		description: 'Filter by company name',
+		displayOptions: {
+			show: {
+				resource: ['userAccount'],
+				operation: ['listLinkedBusinesses'],
+			},
+		},
+	},
 
 	// ----------------------------------
 	//    userAccount:listFollowers
