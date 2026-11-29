@@ -392,6 +392,34 @@ For general workflow guidance, see the [n8n Try it out documentation](https://do
 
 ## 📝 Version history
 
+### `0.3.0`
+
+Adds the Ad Account and Media Library resources to the Pinterest integration for n8n, bringing the total to 7 resources.
+
+- Adds the **Ad Account** resource for managing ad accounts, their analytics, and MMM, analytics, conversion product, and template-based reports.
+- **Create Ad Account** — Create an ad account.
+- **Get Ad Account** — Get an ad account.
+- **List Ad Accounts** — List accessible ad accounts.
+- **Get Ad Account Analytics** — Get synchronous ad account analytics.
+- **Get Ad Account Targeting Analytics** — Get analytics broken down by targeting type.
+- **Delete Sandbox Ad Account Data** — Delete a sandbox ad account and its child entities.
+- **Create MMM Report Request** — Create an asynchronous MMM report.
+- **Get MMM Report** — Get a Marketing Mix Modeling report status or URL.
+- **Create Analytics Report Request** — Create an asynchronous analytics report.
+- **Get Analytics Report** — Get an asynchronous analytics report status or URL.
+- **Create Conversion Product Report Request** — Create an asynchronous conversion product report.
+- **Get Conversion Product Report** — Get a conversion product report status or URL.
+- **List Templates** — List saved analytics report templates.
+- **Create Template-Based Analytics Report** — Create an asynchronous report from a saved template.
+- Adds the **Media Library** resource for managing business-owned advertising creatives.
+- **Create Asset(s)** — Create media library assets from uploaded media.
+- **Edit Asset(s)** — Rename or retag media library assets.
+- **Get All Assets** — List business media library assets.
+- **Get an Asset** — Get a media library asset.
+- **Remove Asset(s)** — Remove media library assets.
+
+This release also omits null fields from media library asset update requests so unchanged fields are not sent to the API, and extends the integration with ad account and media library management while preserving the existing resources and operations.
+
 ### `0.2.0`
 
 Adds the User Account and Entity History resources to the Pinterest integration for n8n.

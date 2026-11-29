@@ -3,6 +3,7 @@
 n8n community node package wrapping Pinterest API v5. One node (`Pinterest`), one OAuth2 credential (`pinterestOAuth2Api`). Package `@sinehypernova-0718/n8n-nodes-pinterest`; only `dist/` is published.
 
 ## Source map
+
 - `nodes/Pinterest/Pinterest.node.ts` — `INodeTypeDescription` + `execute()`. Resource options: `board | entityHistory | media | mediaLibrary | pin | userAccount`. `execute` loops input items, dispatches via nested resource→operation `switch`, and resolves exactly one response per item.
 - `nodes/Pinterest/descriptions/<Resource>Descriptions.ts` — `INodeProperties[]` per resource, every entry gated by `displayOptions.show.resource`; wired in only through `descriptions/index.ts`.
 - `nodes/Pinterest/requests/<resource>/` — one module per operation returning `IHttpRequestOptions`; `requests/index.ts` is the sole surface the node imports. 45 operation modules.
@@ -12,6 +13,7 @@ n8n community node package wrapping Pinterest API v5. One node (`Pinterest`), on
 - `credentials/PinterestOAuth2Api.credentials.ts` — credential definition.
 
 ## Invariants
+
 - HTTP only via `this.helpers.httpRequestWithAuthentication.call(this, 'pinterestOAuth2Api', options)` with `options = { baseURL: PINTEREST_API_BASE_URL, json: true, ...requestOptions }`. Builders emit relative `url` + `qs`/`body` and must never set `baseURL`.
 - Every `catch` around a request routes through `mapPinterestApiError(error, { itemIndex })`: preserves upstream `NodeApiError`, never reclassifies `NodeOperationError`, rethrows anything else.
 - Output: one item per input item via `constructExecutionMetaData(returnJsonArray(...), { itemData: { item: i } })`; `continueOnFail()` emits `{ error: message }` and continues.
@@ -20,6 +22,7 @@ n8n community node package wrapping Pinterest API v5. One node (`Pinterest`), on
 - Analysis scope: `node_modules/`, `dist/`, `build/`, `.serena/` are ignored; no source lives there.
 
 ## Pointers
+
 - Toolchain, version pins, formatting config: `mem:tech_stack`
 - Install/build/lint/release commands and Windows shell form: `mem:suggested_commands`
 - Adding an operation end-to-end, validation/naming rules, gotchas: `mem:conventions`
