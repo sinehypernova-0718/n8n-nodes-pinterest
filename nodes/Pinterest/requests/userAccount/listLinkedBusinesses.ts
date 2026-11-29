@@ -16,11 +16,9 @@ export async function listLinkedBusinessesRequest(
 	this: IExecuteFunctions,
 	itemIndex: number,
 ): Promise<IHttpRequestOptions> {
-	const additionalFields = this.getNodeParameter('additionalFields', itemIndex, {}) as IDataObject;
-
 	const qs: IDataObject = {};
 
-	const adAccountId = additionalFields.ad_account_id;
+	const adAccountId = this.getNodeParameter('ad_account_id', itemIndex, '') as string;
 	if (typeof adAccountId === 'string' && adAccountId.trim() !== '') {
 		const trimmed = adAccountId.trim();
 		if (!/^\d+$/.test(trimmed) || trimmed.length > 18) {
@@ -33,7 +31,7 @@ export async function listLinkedBusinessesRequest(
 		qs.ad_account_id = trimmed;
 	}
 
-	const industry = additionalFields.industry;
+	const industry = this.getNodeParameter('industry', itemIndex, '') as string;
 	if (typeof industry === 'string' && industry !== '') {
 		if (!(INDUSTRY_VALUES as readonly string[]).includes(industry)) {
 			throw new NodeOperationError(
@@ -45,7 +43,7 @@ export async function listLinkedBusinessesRequest(
 		qs.industry = industry;
 	}
 
-	const companyName = additionalFields.company_name;
+	const companyName = this.getNodeParameter('company_name', itemIndex, '') as string;
 	if (typeof companyName === 'string' && companyName !== '') {
 		qs.company_name = companyName;
 	}
