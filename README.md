@@ -171,6 +171,12 @@ Uploading a video does not create a Pin by itself. Use its returned `media_id` w
 
 The Media Library resource manages reusable business-owned advertising creatives. Assets are not Pins. Create assets from media that has been registered, uploaded, and processed using **Upload Media** with **Media Library Video** or **Media Library Image** selected. The resulting `media_id` is accepted by **Create Asset(s)**.
 
+### Ad Account
+
+The Ad Account resource lists, creates, and retrieves ad accounts; returns synchronous account and targeting analytics; manages asynchronous MMM, analytics, and conversion product report requests; lists saved report templates; and starts template-based reports. Ad account and template listing support bookmark pagination. Report creation returns the report token; use the matching **Get** operation with that token to check report status and obtain its download URL when ready. Pinterest report download URLs expire, so retrieve completed reports promptly.
+
+Deleting Sandbox ad account data is available only with a Pinterest Sandbox ID and Sandbox credential. It permanently deletes that sandbox account and its child campaigns, ad groups, and ads. The operation returns an empty success response.
+
 | Operation       | Description                                                                                                                    |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Get All Assets  | List assets with filters and pagination.                                                                                       |

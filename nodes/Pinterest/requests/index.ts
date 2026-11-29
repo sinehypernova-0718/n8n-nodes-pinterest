@@ -1,5 +1,21 @@
 export { getEntityHistoryRequest } from './entityHistory';
 export {
+	listAdAccountsRequest,
+	createAdAccountRequest,
+	getAdAccountRequest,
+	getAdAccountAnalyticsRequest,
+	getMmmReportRequest,
+	createMmmReportRequest,
+	getAnalyticsReportRequest,
+	createAnalyticsReportRequest,
+	getConversionProductReportRequest,
+	createConversionProductReportRequest,
+	deleteSandboxAdAccountDataRequest,
+	getAdAccountTargetingAnalyticsRequest,
+	listAdAccountTemplatesRequest,
+	createTemplateAnalyticsReportRequest,
+} from './adAccount';
+export {
 	createMediaLibraryAssetsRequest,
 	deleteMediaLibraryAssetsRequest,
 	getMediaLibraryAssetRequest,
