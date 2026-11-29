@@ -35,8 +35,6 @@ export async function getAdAccountAnalyticsRequest(
 		'view_window_days',
 		'conversion_report_time',
 		'reporting_timezone',
-		'attribution_types',
-		'sort_columns',
 	]);
 	return {
 		method: 'GET',

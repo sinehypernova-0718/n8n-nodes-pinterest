@@ -39,10 +39,14 @@ export async function getAdAccountTargetingAnalyticsRequest(
 		'engagement_window_days',
 		'view_window_days',
 		'conversion_report_time',
-		'attribution_types',
 		'reporting_timezone',
-		'sort_columns',
 	]);
+	const attributionTypes = additional.attribution_types;
+	if (Array.isArray(attributionTypes) && attributionTypes.length > 0) {
+		qs.attribution_types = attributionTypes.join(',');
+	} else if (typeof attributionTypes === 'string' && attributionTypes !== '') {
+		qs.attribution_types = attributionTypes;
+	}
 	return {
 		method: 'GET',
 		url: `/ad_accounts/${getAdAccountId.call(this, itemIndex)}/targeting_analytics`,

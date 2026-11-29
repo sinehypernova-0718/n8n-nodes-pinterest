@@ -349,6 +349,17 @@ export const adAccountFields: INodeProperties[] = [
 		displayOptions: { show: show('getTargetingAnalytics') },
 		options: [
 			{
+				displayName: 'Attribution Types',
+				name: 'attribution_types',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Household', value: 'HOUSEHOLD' },
+					{ name: 'Individual', value: 'INDIVIDUAL' },
+				],
+				default: [],
+				description: 'Types of attribution for the conversion report (up to 2)',
+			},
+			{
 				displayName: 'Click Window Days',
 				name: 'click_window_days',
 				type: 'options',
