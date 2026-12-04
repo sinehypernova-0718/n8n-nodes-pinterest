@@ -16,6 +16,12 @@ export {
 	createTemplateAnalyticsReportRequest,
 } from './adAccount';
 export {
+	listAbTestsRequest,
+	createAbTestRequest,
+	getAbTestRequest,
+	updateAbTestRequest,
+} from './abTest';
+export {
 	createMediaLibraryAssetsRequest,
 	deleteMediaLibraryAssetsRequest,
 	getMediaLibraryAssetRequest,
