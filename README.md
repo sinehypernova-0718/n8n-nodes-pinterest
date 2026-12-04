@@ -183,6 +183,8 @@ The A/B Test resource lists and manages advertiser experiments. Listing supports
 | List AB Tests  | List AB tests for an ad account with bookmark pagination.        |
 | Update AB Test | Update AB test batch items and experiment campaign associations. |
 
+**Create AB Test** and **Update AB Test** accept batch arrays and return per-item `{ data, exceptions }` results. Pinterest can partially succeed a batch — HTTP 200 does not mean every item succeeded — so callers should inspect each item's `exceptions` (and `error_code`) to distinguish blocking validation failures from non-blocking warnings. `validate_only=true` validates without persisting anything, returning the same envelope with placeholder item fields on success.
+
 ### Ad Account
 
 The Ad Account resource lists, creates, and retrieves ad accounts; returns synchronous account and targeting analytics; manages asynchronous MMM, analytics, and conversion product report requests; lists saved report templates; and starts template-based reports. Ad account and template listing support bookmark pagination. Report creation returns the report token; use the matching **Get** operation with that token to check report status and obtain its download URL when ready. Pinterest report download URLs expire, so retrieve completed reports promptly.
