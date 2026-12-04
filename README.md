@@ -27,6 +27,7 @@
 - **Media uploads** — register, transfer, and track video Pin media and Media Library image/video uploads, with optional processing polling.
 - **User account management** — retrieve account details and analytics, manage following relationships, and claim or verify websites.
 - **Ad entity history** — inspect the change history of ad entities for an ad account.
+- **A/B test management** — list, create, retrieve, and update ad account A/B tests, including experiment campaign associations.
 - **Pagination support** — retrieve paginated results where supported by the relevant operation.
 
 ## 📁 Repository Structure
@@ -170,6 +171,19 @@ Uploading a video does not create a Pin by itself. Use its returned `media_id` w
 ### Media Library
 
 The Media Library resource manages reusable business-owned advertising creatives. Assets are not Pins. Create assets from media that has been registered, uploaded, and processed using **Upload Media** with **Media Library Video** or **Media Library Image** selected. The resulting `media_id` is accepted by **Create Asset(s)**.
+
+### A/B Test
+
+The A/B Test resource lists and manages advertiser experiments. Listing supports bookmark pagination with **Return All** and **Limit** (1–250, default 50). Create and update accept JSON batch arrays; create items require a `name` and can associate experiment campaigns through each version's `campaign_ids`, while update items require an `id`. Get returns an AB test with its experiment campaign association data. These endpoints require `ads:read` for list/get and `ads:write` for create/update, and Pinterest marks them unavailable in the API Sandbox.
+
+| Operation      | Description                                                      |
+| -------------- | ---------------------------------------------------------------- |
+| Create AB Test | Create AB test batch items and associate experiment campaigns.   |
+| Get AB Test    | Retrieve one AB test and its experiment campaign associations.   |
+| List AB Tests  | List AB tests for an ad account with bookmark pagination.        |
+| Update AB Test | Update AB test batch items and experiment campaign associations. |
+
+**Create AB Test** and **Update AB Test** accept batch arrays and return per-item `{ data, exceptions }` results. Pinterest can partially succeed a batch — HTTP 200 does not mean every item succeeded — so callers should inspect each item's `exceptions` (and `error_code`) to distinguish blocking validation failures from non-blocking warnings. `validate_only=true` validates without persisting anything, returning the same envelope with placeholder item fields on success.
 
 ### Ad Account
 

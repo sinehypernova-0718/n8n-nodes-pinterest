@@ -9,6 +9,7 @@ import type {
 import { NodeApiError, NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
 import { PINTEREST_API_BASE_URL } from './constants';
 import {
+	abTestFields,
 	adAccountFields,
 	boardFields,
 	entityHistoryFields,
@@ -19,6 +20,10 @@ import {
 } from './descriptions';
 import { mapPinterestApiError } from './errors';
 import {
+	listAbTestsRequest,
+	createAbTestRequest,
+	getAbTestRequest,
+	updateAbTestRequest,
 	listAdAccountsRequest,
 	createAdAccountRequest,
 	getAdAccountRequest,
@@ -89,6 +94,59 @@ type AdAccountPageBuilder = (
 	itemIndex: number,
 	bookmark?: string,
 ) => Promise<IHttpRequestOptions>;
+
+type AbTestPageBuilder = (
+	this: IExecuteFunctions,
+	itemIndex: number,
+	bookmark?: string,
+) => Promise<IHttpRequestOptions>;
+
+async function collectAbTestPages(
+	this: IExecuteFunctions,
+	firstPageRequest: IHttpRequestOptions,
+	itemIndex: number,
+	buildPage: AbTestPageBuilder,
+): Promise<IDataObject[]> {
+	const returnAll = this.getNodeParameter('returnAll', itemIndex, false) as boolean;
+	const limit = returnAll
+		? Number.POSITIVE_INFINITY
+		: (this.getNodeParameter('limit', itemIndex, 50) as number);
+	const collected: IDataObject[] = [];
+	const seenBookmarks = new Set<string>();
+	const initialBookmark = firstPageRequest.qs?.bookmark;
+	if (typeof initialBookmark === 'string' && initialBookmark !== '')
+		seenBookmarks.add(initialBookmark);
+	let requestOptions = firstPageRequest;
+	while (true) {
+		let response: IDataObject;
+		try {
+			response = (await this.helpers.httpRequestWithAuthentication.call(
+				this,
+				'pinterestOAuth2Api',
+				{
+					baseURL: PINTEREST_API_BASE_URL,
+					json: true,
+					...requestOptions,
+				},
+			)) as IDataObject;
+		} catch (error) {
+			throw mapPinterestApiError(error, { itemIndex });
+		}
+		if (Array.isArray(response?.items)) collected.push(...(response.items as IDataObject[]));
+		if (collected.length >= limit) break;
+		const nextBookmark = response?.bookmark;
+		if (
+			typeof nextBookmark !== 'string' ||
+			nextBookmark === '' ||
+			seenBookmarks.has(nextBookmark)
+		) {
+			break;
+		}
+		seenBookmarks.add(nextBookmark);
+		requestOptions = await buildPage.call(this, itemIndex, nextBookmark);
+	}
+	return returnAll ? collected : collected.slice(0, limit);
+}
 
 async function collectAdAccountPages(
 	this: IExecuteFunctions,
@@ -939,6 +997,10 @@ export class Pinterest implements INodeType {
 				noDataExpression: true,
 				options: [
 					{
+						name: 'AB Test',
+						value: 'abTest',
+					},
+					{
 						name: 'Ad Account',
 						value: 'adAccount',
 					},
@@ -971,6 +1033,7 @@ export class Pinterest implements INodeType {
 			},
 			...pinFields,
 			...adAccountFields,
+			...abTestFields,
 			...boardFields,
 			...mediaFields,
 			...mediaLibraryFields,
@@ -1039,6 +1102,28 @@ export class Pinterest implements INodeType {
 								throw new NodeOperationError(
 									this.getNode(),
 									`The Ad Account operation "${operation}" is not implemented yet`,
+									{ itemIndex: i },
+								);
+						}
+						break;
+					case 'abTest':
+						switch (operation) {
+							case 'list':
+								requestOptions = await listAbTestsRequest.call(this, i);
+								break;
+							case 'create':
+								requestOptions = await createAbTestRequest.call(this, i);
+								break;
+							case 'get':
+								requestOptions = await getAbTestRequest.call(this, i);
+								break;
+							case 'update':
+								requestOptions = await updateAbTestRequest.call(this, i);
+								break;
+							default:
+								throw new NodeOperationError(
+									this.getNode(),
+									`The AB Test operation "${operation}" is not implemented yet`,
 									{ itemIndex: i },
 								);
 						}
@@ -1253,7 +1338,14 @@ export class Pinterest implements INodeType {
 						);
 					}
 
-					if (resource === 'adAccount' && operation === 'list') {
+					if (resource === 'abTest' && operation === 'list') {
+						responseData = await collectAbTestPages.call(
+							this,
+							requestOptions,
+							i,
+							listAbTestsRequest,
+						);
+					} else if (resource === 'adAccount' && operation === 'list') {
 						responseData = await collectAdAccountPages.call(
 							this,
 							requestOptions,
