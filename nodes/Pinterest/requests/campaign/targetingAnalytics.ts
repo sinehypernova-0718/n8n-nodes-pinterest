@@ -8,6 +8,25 @@ import {
 	validateAnalyticsDateRange,
 } from './common';
 
+// Targeting type breakdown values observable in Pinterest's official API response samples for
+// GET /ad_accounts/{ad_account_id}/campaigns/targeting_analytics.
+// AGE_BUCKET_AND_GENDER is marked BETA in the official docs.
+export const CAMPAIGN_TARGETING_TYPES = [
+	'KEYWORD',
+	'APPTYPE',
+	'GENDER',
+	'LOCATION',
+	'PLACEMENT',
+	'COUNTRY',
+	'TARGETED_INTEREST',
+	'PINNER_INTEREST',
+	'AUDIENCE_INCLUDE',
+	'GEO',
+	'AGE_BUCKET',
+	'REGION',
+	'AGE_BUCKET_AND_GENDER',
+] as const;
+
 export async function getCampaignTargetingAnalyticsRequest(
 	this: IExecuteFunctions,
 	itemIndex: number,
@@ -20,6 +39,17 @@ export async function getCampaignTargetingAnalyticsRequest(
 		throw new NodeOperationError(this.getNode(), 'targeting_types must contain 1 to 14 values', {
 			itemIndex,
 		});
+	}
+	const invalidTypes = targetingTypes.filter(
+		(type) =>
+			!CAMPAIGN_TARGETING_TYPES.includes(type as typeof CAMPAIGN_TARGETING_TYPES[number]),
+	);
+	if (invalidTypes.length) {
+		throw new NodeOperationError(
+			this.getNode(),
+			`targeting_types contains invalid values: ${invalidTypes.join(', ')}`,
+			{ itemIndex },
+		);
 	}
 	const columns = (this.getNodeParameter('columns', itemIndex, '') as string)
 		.split(',')
@@ -43,6 +73,24 @@ export async function getCampaignTargetingAnalyticsRequest(
 	};
 	const additional = this.getNodeParameter('additionalFields', itemIndex, {}) as IDataObject;
 	addAnalyticsOptions(this, itemIndex, qs, additional);
+
+	// attribution_types is only documented for campaign targeting analytics (max 2 values).
+	// Pinterest does not publish an explicit enum for attribution_types in the public docs,
+	// so it is accepted as free-form comma-separated values.
+	const attributionTypesParam = this.getNodeParameter('attribution_types', itemIndex, '') as string;
+	const attributionTypes = attributionTypesParam
+		.split(',')
+		.map((value) => value.trim())
+		.filter(Boolean);
+	if (attributionTypes.length > 2) {
+		throw new NodeOperationError(this.getNode(), 'attribution_types must contain at most 2 values', {
+			itemIndex,
+		});
+	}
+	if (attributionTypes.length) {
+		qs.attribution_types = attributionTypes.join(',');
+	}
+
 	return {
 		method: 'GET',
 		url: `/ad_accounts/${getCampaignAdAccountId.call(this, itemIndex)}/campaigns/targeting_analytics`,

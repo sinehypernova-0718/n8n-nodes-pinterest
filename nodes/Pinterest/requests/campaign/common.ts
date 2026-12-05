@@ -186,12 +186,4 @@ export function addAnalyticsOptions(
 		const value = additional[key];
 		if (value !== undefined && value !== '') qs[key] = value;
 	}
-	if (Array.isArray(additional.attribution_types) && additional.attribution_types.length > 2) {
-		throw new NodeOperationError(node.getNode(), 'attribution_types must contain at most 2 values', {
-			itemIndex,
-		});
-	}
-	if (Array.isArray(additional.attribution_types) && additional.attribution_types.length) {
-		qs.attribution_types = additional.attribution_types.join(',');
-	}
 }

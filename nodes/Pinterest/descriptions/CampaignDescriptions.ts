@@ -298,6 +298,15 @@ export const campaignFields: INodeProperties[] = [
 		displayOptions: { show: show('getTargetingAnalytics') },
 		description: 'Comma-separated targeting breakdown types (1 to 14)',
 	},
+	{
+		displayName: 'Attribution Types',
+		name: 'attribution_types',
+		type: 'string',
+		default: '',
+		displayOptions: { show: show('getTargetingAnalytics') },
+		description:
+			'Comma-separated attribution types for the conversion report (max 2). Pinterest does not publish an explicit enum for attribution_types in the public API docs.',
+	},
 	// ----------------------------------
 	//      campaign:getPinsAnalytics
 	// ----------------------------------
