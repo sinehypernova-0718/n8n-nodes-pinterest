@@ -10,7 +10,8 @@ import {
 
 // Targeting type breakdown values observable in Pinterest's official API response samples for
 // GET /ad_accounts/{ad_account_id}/campaigns/targeting_analytics.
-// AGE_BUCKET_AND_GENDER is marked BETA in the official docs.
+// AGE_BUCKET_AND_GENDER and CREATIVE_ENHANCEMENTS are marked BETA in the official docs and may
+// not be available to all apps.
 export const CAMPAIGN_TARGETING_TYPES = [
 	'KEYWORD',
 	'APPTYPE',
@@ -18,6 +19,7 @@ export const CAMPAIGN_TARGETING_TYPES = [
 	'LOCATION',
 	'PLACEMENT',
 	'COUNTRY',
+	'CREATIVE_ENHANCEMENTS',
 	'TARGETED_INTEREST',
 	'PINNER_INTEREST',
 	'AUDIENCE_INCLUDE',

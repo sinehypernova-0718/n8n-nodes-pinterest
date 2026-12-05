@@ -200,13 +200,13 @@ The A/B Test resource lists and manages advertiser experiments. Listing supports
 
 The Ad Account resource lists, creates, and retrieves ad accounts; returns synchronous account and targeting analytics; manages asynchronous MMM, analytics, and conversion product report requests; lists saved report templates; and starts template-based reports. Ad account and template listing support bookmark pagination. Report creation returns the report token; use the matching **Get** operation with that token to check report status and obtain its download URL when ready. Pinterest report download URLs expire, so retrieve completed reports promptly.
 
+Deleting Sandbox ad account data is available only with a Pinterest Sandbox ID and Sandbox credential. It permanently deletes that sandbox account and its child campaigns, ad groups, and ads. The operation returns an empty success response.
+
 ### Campaign
 
 The Campaign resource manages campaigns for an ad account and provides synchronous campaign reporting. Campaign list results support bookmark pagination. Create and update accept batches of 1 to 30 campaign objects and return Pinterest's per-item result records, including any partial failures. **Get Campaign Analytics** and **Get Targeting Analytics for Campaigns** require campaign IDs, date ranges, metric columns, and granularity. **Get Pins Analytics** uses Pinterest's ads analytics endpoint and requires either Ad IDs or both Campaign IDs and Pin IDs. Synchronous analytics are subject to Pinterest's date range limits (90 days for most granularities; HOUR supports a three-day range and only recent data).
 
 **Get Campaign Delivery Estimates** accepts exactly one campaign planning object in a JSON array. Pinterest currently marks this endpoint beta, says it is unavailable to all apps, and disables it in Sandbox. Campaign budgets are expressed in advertiser microcurrency (one currency unit equals 1,000,000 microcurrency units).
-
-Deleting Sandbox ad account data is available only with a Pinterest Sandbox ID and Sandbox credential. It permanently deletes that sandbox account and its child campaigns, ad groups, and ads. The operation returns an empty success response.
 
 | Operation                      | Description                                                                                           |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------- |
