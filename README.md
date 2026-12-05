@@ -28,6 +28,7 @@
 - **User account management** — retrieve account details and analytics, manage following relationships, and claim or verify websites.
 - **Ad entity history** — inspect the change history of ad entities for an ad account.
 - **A/B test management** — list, create, retrieve, and update ad account A/B tests, including experiment campaign associations.
+- **Campaign management and reporting** — list, create, retrieve, and update campaigns; request campaign delivery estimates and campaign, targeting, and promoted Pin analytics.
 - **Pagination support** — retrieve paginated results where supported by the relevant operation.
 
 ## 📁 Repository Structure
@@ -172,6 +173,16 @@ Uploading a video does not create a Pin by itself. Use its returned `media_id` w
 
 The Media Library resource manages reusable business-owned advertising creatives. Assets are not Pins. Create assets from media that has been registered, uploaded, and processed using **Upload Media** with **Media Library Video** or **Media Library Image** selected. The resulting `media_id` is accepted by **Create Asset(s)**.
 
+| Operation       | Description                                                                                                                    |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Get All Assets  | List assets with filters and pagination.                                                                                       |
+| Create Asset(s) | Create 1–100 assets from uploaded media using a JSON array of `{ "media_id", "name", "tags"? }` objects.                       |
+| Edit Asset(s)   | Rename or retag 1–100 assets using a JSON array of `{ "asset_id", "name"?, "tags"? }` objects. Use `"tags": []` to clear tags. |
+| Remove Asset(s) | Delete 1–100 assets by their comma-separated numeric IDs.                                                                      |
+| Get an Asset    | Retrieve one asset by business ID and asset ID.                                                                                |
+
+Get All Assets supports Pinterest's name, ID, type, promotion, creation-date, tag, and sort filters. Names, IDs, and tags accept comma-separated values, so filter values containing commas cannot be represented. Pagination follows Pinterest's `pagination_token` automatically; the final token is not exposed for manual paging. Create and edit accept JSON arrays or expressions that evaluate to arrays. Bulk responses can report partial failures with HTTP 200; inspect `status`, counts, and per-asset results. These endpoints require `ads:read` for reads and `ads:write` for create, edit, and remove; they are not available in Pinterest's API Sandbox.
+
 ### A/B Test
 
 The A/B Test resource lists and manages advertiser experiments. Listing supports bookmark pagination with **Return All** and **Limit** (1–250, default 50). Create and update accept JSON batch arrays; create items require a `name` and can associate experiment campaigns through each version's `campaign_ids`, while update items require an `id`. Get returns an AB test with its experiment campaign association data. These endpoints require `ads:read` for list/get and `ads:write` for create/update, and Pinterest marks them unavailable in the API Sandbox.
@@ -189,17 +200,24 @@ The A/B Test resource lists and manages advertiser experiments. Listing supports
 
 The Ad Account resource lists, creates, and retrieves ad accounts; returns synchronous account and targeting analytics; manages asynchronous MMM, analytics, and conversion product report requests; lists saved report templates; and starts template-based reports. Ad account and template listing support bookmark pagination. Report creation returns the report token; use the matching **Get** operation with that token to check report status and obtain its download URL when ready. Pinterest report download URLs expire, so retrieve completed reports promptly.
 
+### Campaign
+
+The Campaign resource manages campaigns for an ad account and provides synchronous campaign reporting. Campaign list results support bookmark pagination. Create and update accept batches of 1 to 30 campaign objects and return Pinterest's per-item result records, including any partial failures. **Get Campaign Analytics** and **Get Targeting Analytics for Campaigns** require campaign IDs, date ranges, metric columns, and granularity. **Get Pins Analytics** uses Pinterest's ads analytics endpoint and requires either Ad IDs or both Campaign IDs and Pin IDs. Synchronous analytics are subject to Pinterest's date range limits (90 days for most granularities; HOUR supports a three-day range and only recent data).
+
+**Get Campaign Delivery Estimates** accepts exactly one campaign planning object in a JSON array. Pinterest currently marks this endpoint beta, says it is unavailable to all apps, and disables it in Sandbox. Campaign budgets are expressed in advertiser microcurrency (one currency unit equals 1,000,000 microcurrency units).
+
 Deleting Sandbox ad account data is available only with a Pinterest Sandbox ID and Sandbox credential. It permanently deletes that sandbox account and its child campaigns, ad groups, and ads. The operation returns an empty success response.
 
-| Operation       | Description                                                                                                                    |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Get All Assets  | List assets with filters and pagination.                                                                                       |
-| Create Asset(s) | Create 1–100 assets from uploaded media using a JSON array of `{ "media_id", "name", "tags"? }` objects.                       |
-| Edit Asset(s)   | Rename or retag 1–100 assets using a JSON array of `{ "asset_id", "name"?, "tags"? }` objects. Use `"tags": []` to clear tags. |
-| Remove Asset(s) | Delete 1–100 assets by their comma-separated numeric IDs.                                                                      |
-| Get an Asset    | Retrieve one asset by business ID and asset ID.                                                                                |
-
-Get All Assets supports Pinterest's name, ID, type, promotion, creation-date, tag, and sort filters. Names, IDs, and tags accept comma-separated values, so filter values containing commas cannot be represented. Pagination follows Pinterest's `pagination_token` automatically; the final token is not exposed for manual paging. Create and edit accept JSON arrays or expressions that evaluate to arrays. Bulk responses can report partial failures with HTTP 200; inspect `status`, counts, and per-asset results. These endpoints require `ads:read` for reads and `ads:write` for create, edit, and remove; they are not available in Pinterest's API Sandbox.
+| Operation                      | Description                                                                                           |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| List Campaigns                 | List campaigns for an ad account with bookmark pagination.                                            |
+| Create Campaigns               | Create 1–30 campaigns in a batch.                                                                     |
+| Update Campaigns               | Update 1–30 campaigns in a batch.                                                                     |
+| Get Campaign                   | Retrieve one campaign.                                                                                |
+| Get Campaign Analytics         | Get campaign metrics for one or more campaigns.                                                       |
+| Get Campaign Delivery Estimates| Get delivery estimates for a campaign (beta, not available to all apps, disabled in Sandbox).         |
+| Get Targeting Analytics for Campaigns | Break down campaign analytics by targeting type.                                         |
+| Get Pins Analytics             | Get promoted Pin analytics for ads, campaigns, or pins.                                               |
 
 ### User Account
 
