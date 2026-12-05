@@ -424,6 +424,31 @@ For general workflow guidance, see the [n8n Try it out documentation](https://do
 
 ## 📝 Version history
 
+### `0.4.0`
+
+Adds the **Campaign** and **A/B Test** resources to the Pinterest integration for n8n, bringing the total to 9 resources.
+
+- Adds the **Campaign** resource for managing campaigns and their analytics.
+- **List Campaigns** — List campaigns for an ad account with bookmark pagination.
+- **Create Campaigns** — Create 1–30 campaigns in a batch.
+- **Update Campaigns** — Update 1–30 campaigns in a batch.
+- **Get Campaign** — Retrieve one campaign.
+- **Get Campaign Analytics** — Get campaign metrics for one or more campaigns.
+- **Get Campaign Delivery Estimates** — Get delivery estimates for a campaign (beta, not available to all apps, disabled in Sandbox).
+- **Get Targeting Analytics for Campaigns** — Break down campaign analytics by targeting type with validated targeting types and attribution types.
+- **Get Pins Analytics** — Get promoted Pin analytics for ads, campaigns, or pins.
+
+- Adds the **A/B Test** resource for managing advertiser experiments.
+- **List AB Tests** — List AB tests for an ad account with bookmark pagination.
+- **Create AB Test** — Create AB test batch items and associate experiment campaigns.
+- **Get AB Test** — Retrieve one AB test and its experiment campaign associations.
+- **Update AB Test** — Update AB test batch items and experiment campaign associations.
+- Create and update accept JSON batch arrays with per-item results; partial successes return HTTP 200 with exceptions per item.
+- `validate_only` option validates without persisting.
+- Requires `ads:read` for list/get and `ads:write` for create/update; unavailable in API Sandbox.
+
+This release extends the integration with campaign management, campaign analytics, and A/B test experiment management while preserving the existing resources and operations.
+
 ### `0.3.0`
 
 Adds the Ad Account and Media Library resources to the Pinterest integration for n8n, bringing the total to 7 resources.
