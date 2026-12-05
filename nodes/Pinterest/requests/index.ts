@@ -22,6 +22,16 @@ export {
 	updateAbTestRequest,
 } from './abTest';
 export {
+	listCampaignsRequest,
+	createCampaignsRequest,
+	updateCampaignsRequest,
+	getCampaignRequest,
+	getCampaignAnalyticsRequest,
+	getCampaignDeliveryEstimatesRequest,
+	getCampaignTargetingAnalyticsRequest,
+	getPinsAnalyticsRequest,
+} from './campaign';
+export {
 	createMediaLibraryAssetsRequest,
 	deleteMediaLibraryAssetsRequest,
 	getMediaLibraryAssetRequest,

@@ -12,6 +12,7 @@ import {
 	abTestFields,
 	adAccountFields,
 	boardFields,
+	campaignFields,
 	entityHistoryFields,
 	mediaFields,
 	mediaLibraryFields,
@@ -21,6 +22,14 @@ import {
 import { mapPinterestApiError } from './errors';
 import {
 	listAbTestsRequest,
+	listCampaignsRequest,
+	createCampaignsRequest,
+	updateCampaignsRequest,
+	getCampaignRequest,
+	getCampaignAnalyticsRequest,
+	getCampaignDeliveryEstimatesRequest,
+	getCampaignTargetingAnalyticsRequest,
+	getPinsAnalyticsRequest,
 	createAbTestRequest,
 	getAbTestRequest,
 	updateAbTestRequest,
@@ -1009,6 +1018,10 @@ export class Pinterest implements INodeType {
 						value: 'board',
 					},
 					{
+						name: 'Campaign',
+						value: 'campaign',
+					},
+					{
 						name: 'Entity History',
 						value: 'entityHistory',
 					},
@@ -1033,6 +1046,7 @@ export class Pinterest implements INodeType {
 			},
 			...pinFields,
 			...adAccountFields,
+			...campaignFields,
 			...abTestFields,
 			...boardFields,
 			...mediaFields,
@@ -1102,6 +1116,40 @@ export class Pinterest implements INodeType {
 								throw new NodeOperationError(
 									this.getNode(),
 									`The Ad Account operation "${operation}" is not implemented yet`,
+									{ itemIndex: i },
+								);
+						}
+						break;
+					case 'campaign':
+						switch (operation) {
+							case 'list':
+								requestOptions = await listCampaignsRequest.call(this, i);
+								break;
+							case 'create':
+								requestOptions = await createCampaignsRequest.call(this, i);
+								break;
+							case 'update':
+								requestOptions = await updateCampaignsRequest.call(this, i);
+								break;
+							case 'get':
+								requestOptions = await getCampaignRequest.call(this, i);
+								break;
+							case 'getAnalytics':
+								requestOptions = await getCampaignAnalyticsRequest.call(this, i);
+								break;
+							case 'getDeliveryEstimates':
+								requestOptions = await getCampaignDeliveryEstimatesRequest.call(this, i);
+								break;
+							case 'getTargetingAnalytics':
+								requestOptions = await getCampaignTargetingAnalyticsRequest.call(this, i);
+								break;
+							case 'getPinsAnalytics':
+								requestOptions = await getPinsAnalyticsRequest.call(this, i);
+								break;
+							default:
+								throw new NodeOperationError(
+									this.getNode(),
+									`The Campaign operation "${operation}" is not implemented yet`,
 									{ itemIndex: i },
 								);
 						}
@@ -1351,6 +1399,13 @@ export class Pinterest implements INodeType {
 							requestOptions,
 							i,
 							listAdAccountsRequest,
+						);
+					} else if (resource === 'campaign' && operation === 'list') {
+						responseData = await collectAdAccountPages.call(
+							this,
+							requestOptions,
+							i,
+							listCampaignsRequest,
 						);
 					} else if (resource === 'adAccount' && operation === 'listTemplates') {
 						responseData = await collectAdAccountPages.call(

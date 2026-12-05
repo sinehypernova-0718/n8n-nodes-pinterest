@@ -7,7 +7,7 @@ change.
 ## Package identity
 
 - Name: `@sinehypernova-0718/n8n-nodes-pinterest`
-- Version: `0.2.0`
+- Version: `0.3.0`
 - Package manager: `pnpm@12.4.2`
 - Node API version: `1` (`n8n.n8nNodesApiVersion`)
 - Strict mode: `n8n.strict: true`
@@ -53,7 +53,10 @@ Credential hidden defaults:
 | `media`         | `descriptions/MediaDescriptions.ts`         | `requests/media/index.ts`         |          3 |
 | `pin`           | `descriptions/PinDescriptions.ts`           | `requests/pin/index.ts`           |         11 |
 | `userAccount`   | `descriptions/UserAccountDescriptions.ts`   | `requests/userAccount/index.ts`   |         14 |
-| **Total**       |                                             |                                   |     **40** |
+| `adAccount`     | `descriptions/AdAccountDescriptions.ts`     | `requests/adAccount/index.ts`     |         14 |
+| `abTest`        | `descriptions/AbTestDescriptions.ts`        | `requests/abTest/index.ts`        |          4 |
+| `campaign`      | `descriptions/CampaignDescriptions.ts`      | `requests/campaign/index.ts`      |          8 |
+| **Total**       |                                             |                                   |     **66** |
 
 Reconcile on every audit:
 
@@ -77,6 +80,13 @@ No test enforces this. A single drift is a finding.
   `listFollowingBoards`, `followUser`, `getWebsites`, `verifyWebsite`,
   `unverifyWebsite`, `getWebsiteVerificationCode`, `listFollowingInterests`
 - `entityHistory`: `get`
+- `adAccount`: `list`, `create`, `get`, `getAnalytics`, `getMmmReport`, `createMmmReport`,
+  `getAnalyticsReport`, `createAnalyticsReport`, `getConversionProductReport`,
+  `createConversionProductReport`, `deleteSandboxData`, `getTargetingAnalytics`,
+  `listTemplates`, `createTemplateAnalyticsReport`
+- `abTest`: `list`, `create`, `get`, `update`
+- `campaign`: `list`, `create`, `update`, `get`, `getAnalytics`,
+  `getDeliveryEstimates`, `getTargetingAnalytics`, `getPinsAnalytics`
 
 ## Pagination helpers
 
@@ -96,6 +106,7 @@ All live in `Pinterest.node.ts`:
 | `collectWebsitesPages`             | `userAccount:getWebsites`            | yes             |
 | `collectFollowingInterestsPages`   | `userAccount:listFollowingInterests` | yes             |
 | `collectEntityHistoryPages`        | `entityHistory:get`                  | yes             |
+| `collectAdAccountPages`            | `adAccount:list`, `campaign:list`, `adAccount:listTemplates` | yes |
 
 ## Special execution cases
 

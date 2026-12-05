@@ -1,4 +1,5 @@
 export { boardFields } from './BoardDescriptions';
+export { campaignFields } from './CampaignDescriptions';
 export { abTestFields } from './AbTestDescriptions';
 export { adAccountFields } from './AdAccountDescriptions';
 export { entityHistoryFields } from './EntityHistoryDescriptions';
