@@ -114,7 +114,12 @@ jobs:
           # Pinned LTS: ships npm ≥ 11.5.1, required for OIDC trusted publishing.
           node-version: '24.x'
           cache: 'pnpm'
-          registry-url: 'https://registry.npmjs.org'
+          # No `registry-url` on purpose: setup-node would write
+          # `//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}` to .npmrc, which
+          # expands to an empty token when NODE_AUTH_TOKEN is unset. npm then
+          # treats auth as configured and never starts the OIDC exchange
+          # (ENEEDAUTH/E404) — see actions/setup-node#1551. The publish step
+          # below writes the token itself only when NPM_TOKEN is set.
 
       - name: Verify npm CLI supports OIDC trusted publishing
         run: |
