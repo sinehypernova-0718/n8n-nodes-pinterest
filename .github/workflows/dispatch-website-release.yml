@@ -33,7 +33,7 @@ jobs:
             const tag = release.tag_name;
 
             if (!/^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(tag)) {
-              core.setFailed(\`Unsupported release tag: ${tag}\`);
+              core.setFailed(`Unsupported release tag: ${tag}`);
               return;
             }
 
@@ -41,7 +41,7 @@ jobs:
             const lines = changelog.split(/\r?\n/);
             const sections = [];
             for (let i = 0; i < lines.length; i++) {
-              if (lines[i].startsWith(\`## [${tag}]\`)) {
+              if (lines[i].startsWith(`## [${tag}]`)) {
                 let end = i + 1;
                 while (end < lines.length && !/^##\s/.test(lines[end])) end++;
                 const body = lines.slice(i + 1, end).join('\n').trim();
@@ -51,7 +51,7 @@ jobs:
 
             const changelogSection = sections[0] ?? '';
             if (!release.body?.trim() && !changelogSection) {
-              core.setFailed(\`No release notes or non-empty CHANGELOG section found for ${tag}; refusing to dispatch empty source material.\`);
+              core.setFailed(`No release notes or non-empty CHANGELOG section found for ${tag}; refusing to dispatch empty source material.`);
               return;
             }
 
@@ -68,4 +68,4 @@ jobs:
                 changelog_section: changelogSection
               }
             });
-            core.info(\`Dispatched ${tag} to sinehypernova-0718/n8n-pinterest-node-site\`);
+            core.info(`Dispatched ${tag} to sinehypernova-0718/n8n-pinterest-node-site`);
