@@ -3,6 +3,7 @@ export { campaignFields } from './CampaignDescriptions';
 export { abTestFields } from './AbTestDescriptions';
 export { adAccountFields } from './AdAccountDescriptions';
 export { adGroupsFields } from './AdGroupsDescriptions';
+export { adsFields } from './AdsDescriptions';
 export { entityHistoryFields } from './EntityHistoryDescriptions';
 export { mediaFields } from './MediaDescriptions';
 export { mediaLibraryFields } from './MediaLibraryDescriptions';
