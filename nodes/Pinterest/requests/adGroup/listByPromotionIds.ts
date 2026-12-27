@@ -20,12 +20,12 @@ export async function listAdGroupsByPromotionIdsRequest(
 		.filter(Boolean);
 	if (
 		!promotionIds.length ||
-		promotionIds.length > 250 ||
+		promotionIds.length > 50 ||
 		promotionIds.some((id) => !/^\d{1,18}$/.test(id))
 	) {
 		throw new NodeOperationError(
 			this.getNode(),
-			'Promotion IDs must contain 1 to 250 numeric IDs of up to 18 digits',
+			'Promotion IDs must contain 1 to 50 numeric IDs of up to 18 digits',
 			{ itemIndex },
 		);
 	}

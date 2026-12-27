@@ -472,7 +472,7 @@ export const adGroupsFields: INodeProperties[] = [
 		default: '',
 		required: true,
 		displayOptions: { show: show('listByPromotionIds') },
-		description: 'Comma-separated promotion IDs',
+		description: 'Comma-separated promotion IDs (1 to 50)',
 	},
 	{
 		displayName: 'Return All',
