@@ -11,15 +11,15 @@ export async function createAdsRequest(
 	for (const ad of body) {
 		if (
 			typeof ad.ad_group_id !== 'string' ||
-			!ad.ad_group_id.trim() ||
+			!/^(AG)?\d+$/.test(ad.ad_group_id) ||
 			typeof ad.pin_id !== 'string' ||
-			!ad.pin_id.trim() ||
+			!/^\d+$/.test(ad.pin_id) ||
 			typeof ad.creative_type !== 'string' ||
 			!ad.creative_type.trim()
 		) {
 			throw new NodeOperationError(
 				this.getNode(),
-				'Each ad create item requires ad_group_id, creative_type, and pin_id',
+				'Each ad create item requires a valid ad_group_id (digits, optional AG prefix), numeric pin_id, and creative_type',
 				{ itemIndex },
 			);
 		}

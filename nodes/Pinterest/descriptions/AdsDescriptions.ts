@@ -37,7 +37,7 @@ export const adsFields: INodeProperties[] = [
 			{
 				name: 'Create Ad Preview',
 				value: 'createPreview',
-				description: 'Create a preview from an existing Pin, image, or product group',
+				description: 'Create a preview from an existing Pin or image',
 				action: 'Create an ad preview',
 			},
 			{
@@ -117,8 +117,7 @@ export const adsFields: INodeProperties[] = [
 		default: '{\n  "pin_id": ""\n}',
 		required: true,
 		displayOptions: { show: show('createPreview') },
-		description:
-			'Pin preview: pin_id. Image preview: image_url and title. Product group previews accept the documented catalog fields.',
+		description: 'Pin preview: pin_id. Image preview: image_url and title.',
 	},
 	// ----------------------------------
 	//              ads:list
@@ -388,7 +387,7 @@ export const adsFields: INodeProperties[] = [
 		required: true,
 		displayOptions: { show: show('createPreviewRecords') },
 		description:
-			'Array of 1 to 100 objects with ad_group_id; expires_at is optional in milliseconds',
+			'Array of 1 to 100 objects with ad_group_id; optional expires_at sets expiration in Unix milliseconds (defaults to 30 days)',
 	},
 	// ----------------------------------
 	//   ads:getPreviewRecords/deletePreviewRecords

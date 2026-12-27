@@ -9,27 +9,15 @@ export async function createAdPreviewRequest(
 	const body = parseAdsJson.call(this, itemIndex, 'Ad preview request') as IDataObject;
 	const hasPin = typeof body.pin_id === 'string' && body.pin_id.trim() !== '';
 	const hasImage = typeof body.image_url === 'string' && body.image_url.trim() !== '';
-	const hasCatalog =
-		typeof body.catalog_product_group_id === 'string' &&
-		body.catalog_product_group_id.trim() !== '';
-	if ([hasPin, hasImage, hasCatalog].filter(Boolean).length !== 1) {
-		throw new NodeOperationError(
-			this.getNode(),
-			'Provide one preview source: pin_id, image_url with title, or catalog_product_group_id',
-			{ itemIndex },
-		);
+	if (hasPin === hasImage) {
+		throw new NodeOperationError(this.getNode(), 'Provide either pin_id or image_url and title', {
+			itemIndex,
+		});
 	}
 	if (hasImage && (typeof body.title !== 'string' || !body.title.trim())) {
 		throw new NodeOperationError(this.getNode(), 'title is required when image_url is provided', {
 			itemIndex,
 		});
-	}
-	if (hasCatalog && (typeof body.creative_type !== 'string' || !body.creative_type.trim())) {
-		throw new NodeOperationError(
-			this.getNode(),
-			'creative_type is required for a catalog product group preview',
-			{ itemIndex },
-		);
 	}
 	return {
 		method: 'POST',
