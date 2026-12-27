@@ -1,5 +1,20 @@
 export { getEntityHistoryRequest } from './entityHistory';
 export {
+	listAdGroupsRequest,
+	createAdGroupsRequest,
+	updateAdGroupsRequest,
+	getAdGroupRequest,
+	getAdGroupAnalyticsRequest,
+	getAdGroupTargetingAnalyticsRequest,
+	getAdGroupAudienceSizingRequest,
+	getDynamicTitlesUploadUrlRequest,
+	getDynamicTitlesDownloadUrlRequest,
+	getDynamicTitlesStatusRequest,
+	processDynamicTitlesCsvRequest,
+	getAdGroupBidFloorsRequest,
+	listAdGroupsByPromotionIdsRequest,
+} from './adGroup';
+export {
 	listAdAccountsRequest,
 	createAdAccountRequest,
 	getAdAccountRequest,

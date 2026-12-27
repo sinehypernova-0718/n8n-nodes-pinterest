@@ -11,6 +11,7 @@ import { PINTEREST_API_BASE_URL } from './constants';
 import {
 	abTestFields,
 	adAccountFields,
+	adGroupsFields,
 	boardFields,
 	campaignFields,
 	entityHistoryFields,
@@ -22,6 +23,19 @@ import {
 import { mapPinterestApiError } from './errors';
 import {
 	listAbTestsRequest,
+	listAdGroupsRequest,
+	createAdGroupsRequest,
+	updateAdGroupsRequest,
+	getAdGroupRequest,
+	getAdGroupAnalyticsRequest,
+	getAdGroupTargetingAnalyticsRequest,
+	getAdGroupAudienceSizingRequest,
+	getDynamicTitlesUploadUrlRequest,
+	getDynamicTitlesDownloadUrlRequest,
+	getDynamicTitlesStatusRequest,
+	processDynamicTitlesCsvRequest,
+	getAdGroupBidFloorsRequest,
+	listAdGroupsByPromotionIdsRequest,
 	listCampaignsRequest,
 	createCampaignsRequest,
 	updateCampaignsRequest,
@@ -1014,6 +1028,10 @@ export class Pinterest implements INodeType {
 						value: 'adAccount',
 					},
 					{
+						name: 'Ad Group',
+						value: 'adGroup',
+					},
+					{
 						name: 'Board',
 						value: 'board',
 					},
@@ -1046,6 +1064,7 @@ export class Pinterest implements INodeType {
 			},
 			...pinFields,
 			...adAccountFields,
+			...adGroupsFields,
 			...campaignFields,
 			...abTestFields,
 			...boardFields,
@@ -1116,6 +1135,55 @@ export class Pinterest implements INodeType {
 								throw new NodeOperationError(
 									this.getNode(),
 									`The Ad Account operation "${operation}" is not implemented yet`,
+									{ itemIndex: i },
+								);
+						}
+						break;
+					case 'adGroup':
+						switch (operation) {
+							case 'list':
+								requestOptions = await listAdGroupsRequest.call(this, i);
+								break;
+							case 'create':
+								requestOptions = await createAdGroupsRequest.call(this, i);
+								break;
+							case 'update':
+								requestOptions = await updateAdGroupsRequest.call(this, i);
+								break;
+							case 'get':
+								requestOptions = await getAdGroupRequest.call(this, i);
+								break;
+							case 'getAnalytics':
+								requestOptions = await getAdGroupAnalyticsRequest.call(this, i);
+								break;
+							case 'getTargetingAnalytics':
+								requestOptions = await getAdGroupTargetingAnalyticsRequest.call(this, i);
+								break;
+							case 'getAudienceSizing':
+								requestOptions = await getAdGroupAudienceSizingRequest.call(this, i);
+								break;
+							case 'processDynamicTitlesCsv':
+								requestOptions = await processDynamicTitlesCsvRequest.call(this, i);
+								break;
+							case 'getDynamicTitlesDownloadUrl':
+								requestOptions = await getDynamicTitlesDownloadUrlRequest.call(this, i);
+								break;
+							case 'getDynamicTitlesStatus':
+								requestOptions = await getDynamicTitlesStatusRequest.call(this, i);
+								break;
+							case 'getDynamicTitlesUploadUrl':
+								requestOptions = await getDynamicTitlesUploadUrlRequest.call(this, i);
+								break;
+							case 'getBidFloors':
+								requestOptions = await getAdGroupBidFloorsRequest.call(this, i);
+								break;
+							case 'listByPromotionIds':
+								requestOptions = await listAdGroupsByPromotionIdsRequest.call(this, i);
+								break;
+							default:
+								throw new NodeOperationError(
+									this.getNode(),
+									`The Ad Groups operation "${operation}" is not implemented yet`,
 									{ itemIndex: i },
 								);
 						}
@@ -1406,6 +1474,20 @@ export class Pinterest implements INodeType {
 							requestOptions,
 							i,
 							listCampaignsRequest,
+						);
+					} else if (resource === 'adGroup' && operation === 'list') {
+						responseData = await collectAdAccountPages.call(
+							this,
+							requestOptions,
+							i,
+							listAdGroupsRequest,
+						);
+					} else if (resource === 'adGroup' && operation === 'listByPromotionIds') {
+						responseData = await collectAdAccountPages.call(
+							this,
+							requestOptions,
+							i,
+							listAdGroupsByPromotionIdsRequest,
 						);
 					} else if (resource === 'adAccount' && operation === 'listTemplates') {
 						responseData = await collectAdAccountPages.call(

@@ -2,6 +2,7 @@ export { boardFields } from './BoardDescriptions';
 export { campaignFields } from './CampaignDescriptions';
 export { abTestFields } from './AbTestDescriptions';
 export { adAccountFields } from './AdAccountDescriptions';
+export { adGroupsFields } from './AdGroupsDescriptions';
 export { entityHistoryFields } from './EntityHistoryDescriptions';
 export { mediaFields } from './MediaDescriptions';
 export { mediaLibraryFields } from './MediaLibraryDescriptions';

@@ -219,6 +219,28 @@ The Campaign resource manages campaigns for an ad account and provides synchrono
 | Get Targeting Analytics for Campaigns | Break down campaign analytics by targeting type.                                         |
 | Get Pins Analytics             | Get promoted Pin analytics for ads, campaigns, or pins.                                               |
 
+### Ad Groups
+
+The Ad Groups resource manages ad groups in an ad account, returns synchronous analytics and audience sizing, and supports Pinterest's dynamic titles review flow. List Ad Groups and List Ad Groups by Promotion IDs support bookmark pagination. Create and Update accept batches of 1 to 30 objects; batch results may contain item-level exceptions.
+
+Dynamic titles endpoints return presigned S3 URLs. **Get Dynamic Titles Upload URL** returns both `upload_url` and `request_id`; upload the review CSV to that URL before using **Process Dynamic Titles CSV** with the request ID. **Get Dynamic Titles CSV Download URL** returns the download URL when a review CSV is available. These dynamic titles endpoints are disabled in Pinterest Sandbox.
+
+| Operation                             | Description                                                                      |
+| ------------------------------------- | -------------------------------------------------------------------------------- |
+| List Ad Groups                        | List ad groups with optional campaign, ad group, status, and pagination filters. |
+| Create Ad Groups                      | Create 1–30 ad groups in a batch.                                                |
+| Update Ad Groups                      | Update 1–30 ad groups in a batch.                                                |
+| Get Ad Group                          | Retrieve one ad group.                                                           |
+| Get Ad Group Analytics                | Retrieve metrics for one or more ad groups.                                      |
+| Get Targeting Analytics for Ad Groups | Break down ad group metrics by targeting type.                                   |
+| Get Audience Sizing                   | Estimate potential monthly audience size from targeting criteria.                |
+| Process Dynamic Titles CSV            | Validate and process an uploaded dynamic titles review CSV.                      |
+| Get Dynamic Titles CSV Download URL   | Get the presigned URL for the generated review CSV.                              |
+| Get Dynamic Titles Status             | Check title generation and review counts.                                        |
+| Get Dynamic Titles Upload URL         | Get a presigned CSV upload URL and request ID.                                   |
+| Get Bid Floors                        | Retrieve bid floors for a campaign configuration.                                |
+| List Ad Groups by Promotion IDs       | List ad groups associated with promotion IDs with bookmark pagination.           |
+
 ### User Account
 
 The User Account resource covers the authenticated Pinterest account: its details, its analytics, its social graph, and the websites it has claimed.
