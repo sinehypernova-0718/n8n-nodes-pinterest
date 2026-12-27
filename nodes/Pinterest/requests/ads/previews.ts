@@ -38,6 +38,13 @@ export async function createAdPreviewRecordsRequest(
 		100,
 	) as IDataObject[];
 	for (const entry of body) {
+		if (entry.expires_at !== undefined) {
+			throw new NodeOperationError(
+				this.getNode(),
+				'expires_at is returned by Pinterest and cannot be set in the request',
+				{ itemIndex },
+			);
+		}
 		if (typeof entry.ad_group_id !== 'string' || !/^\d{1,18}$/.test(entry.ad_group_id)) {
 			throw new NodeOperationError(
 				this.getNode(),

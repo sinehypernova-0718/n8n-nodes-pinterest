@@ -387,7 +387,7 @@ export const adsFields: INodeProperties[] = [
 		required: true,
 		displayOptions: { show: show('createPreviewRecords') },
 		description:
-			'Array of 1 to 100 objects with ad_group_id; optional expires_at sets expiration in Unix milliseconds (defaults to 30 days)',
+			'Array of 1 to 100 objects with ad_group_id. Pinterest returns expires_at as response metadata; preview links expire after 30 days.',
 	},
 	// ----------------------------------
 	//   ads:getPreviewRecords/deletePreviewRecords
