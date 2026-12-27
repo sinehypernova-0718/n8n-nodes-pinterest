@@ -65,7 +65,8 @@ jobs:
                 release_url: release.html_url,
                 published_at: release.published_at,
                 release_body: release.body ?? '',
-                changelog_section: changelogSection
+                changelog_section: changelogSection,
+                prerelease: release.prerelease
               }
             });
             core.info(`Dispatched ${tag} to sinehypernova-0718/n8n-pinterest-node-site`);
