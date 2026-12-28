@@ -117,7 +117,7 @@ export const adsFields: INodeProperties[] = [
 		default: '{\n  "pin_id": ""\n}',
 		required: true,
 		displayOptions: { show: show('createPreview') },
-		description: 'Pin preview: pin_id. Image preview: image_url and title. Catalog preview: catalog_product_group_id and creative_type; COLLECTION also needs hero_pin_id or hero_image_url and hero_image_title.',
+		description: 'Pin preview: pin_id. Image preview: image_url and title. Catalog preview: catalog_product_group_id and a SHOPPING or CAROUSEL creative_type. Collection previews are not supported.',
 	},
 	// ----------------------------------
 	//              ads:list
@@ -152,7 +152,10 @@ export const adsFields: INodeProperties[] = [
 				name,
 				type: 'string' as const,
 				default: '',
-				description: 'Comma-separated numeric IDs (up to 250); use only one ID filter',
+				description:
+					name === 'ad_group_ids'
+						? 'Comma-separated numeric IDs (up to 250); use only one ID filter. This beta filter is not available to all users.'
+						: 'Comma-separated numeric IDs (up to 250); use only one ID filter',
 			})),
 			{
 				displayName: 'Entity Statuses',

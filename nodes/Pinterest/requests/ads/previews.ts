@@ -7,6 +7,11 @@ export async function createAdPreviewRequest(
 	itemIndex: number,
 ): Promise<IHttpRequestOptions> {
 	const body = parseAdsJson.call(this, itemIndex, 'Ad preview request') as IDataObject;
+	if (body.creative_type === 'COLLECTION') {
+		throw new NodeOperationError(this.getNode(), 'Collection ad previews are not supported by Pinterest', {
+			itemIndex,
+		});
+	}
 	const hasPin = typeof body.pin_id === 'string' && body.pin_id.trim() !== '';
 	const hasImage = typeof body.image_url === 'string' && body.image_url.trim() !== '';
 	const hasShopping =
@@ -33,27 +38,11 @@ export async function createAdPreviewRequest(
 			});
 		}
 		if (
-			!['SHOPPING', 'COLLECTION', 'CAROUSEL'].includes(body.creative_type as string)
+			!['SHOPPING', 'CAROUSEL'].includes(body.creative_type as string)
 		) {
 			throw new NodeOperationError(
 				this.getNode(),
-				'creative_type must be SHOPPING, COLLECTION, or CAROUSEL for a catalog preview',
-				{ itemIndex },
-			);
-		}
-		if (
-			body.creative_type === 'COLLECTION' &&
-			!(typeof body.hero_pin_id === 'string' && body.hero_pin_id.trim()) &&
-			!(
-				typeof body.hero_image_url === 'string' &&
-				body.hero_image_url.trim() &&
-				typeof body.hero_image_title === 'string' &&
-				body.hero_image_title.trim()
-			)
-		) {
-			throw new NodeOperationError(
-				this.getNode(),
-				'COLLECTION previews require hero_pin_id or both hero_image_url and hero_image_title',
+				'creative_type must be SHOPPING or CAROUSEL for a catalog preview',
 				{ itemIndex },
 			);
 		}
