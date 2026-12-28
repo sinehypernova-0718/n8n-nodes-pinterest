@@ -295,24 +295,6 @@ export const adGroupsFields: INodeProperties[] = [
 				description: 'Conversion attribution window in days',
 			})),
 			{
-				displayName: 'Aggregate Report Rows',
-				name: 'aggregate_report_rows',
-				type: 'boolean',
-				default: false,
-				description: 'Whether to aggregate rows across requested entities (beta)',
-			},
-			{
-				displayName: 'Attribution Types',
-				name: 'attribution_types',
-				type: 'multiOptions',
-				options: [
-					{ name: 'Individual', value: 'INDIVIDUAL' },
-					{ name: 'Household', value: 'HOUSEHOLD' },
-				],
-				default: [],
-				description: 'Types of attribution for the conversion report (up to 2)',
-			},
-			{
 				displayName: 'Conversion Report Time',
 				name: 'conversion_report_time',
 				type: 'options',
@@ -333,6 +315,35 @@ export const adGroupsFields: INodeProperties[] = [
 				],
 				default: 'PINTEREST_TIME_ZONE',
 				description: 'Timezone used for reporting',
+			},
+		],
+	},
+	{
+		displayName: 'Aggregate Report Rows',
+		name: 'aggregate_report_rows',
+		type: 'boolean',
+		default: false,
+		displayOptions: { show: show('getAnalytics') },
+		description: 'Whether to aggregate rows across requested entities (beta)',
+	},
+	{
+		displayName: 'Targeting Options',
+		name: 'targetingOptions',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
+		displayOptions: { show: show('getTargetingAnalytics') },
+		options: [
+			{
+				displayName: 'Attribution Types',
+				name: 'attribution_types',
+				type: 'multiOptions',
+				options: [
+					{ name: 'Individual', value: 'INDIVIDUAL' },
+					{ name: 'Household', value: 'HOUSEHOLD' },
+				],
+				default: [],
+				description: 'Types of attribution for the conversion report (up to 2)',
 			},
 			{
 				displayName: 'Sort Ascending',
@@ -503,3 +514,4 @@ export const adGroupsFields: INodeProperties[] = [
 		description: 'Sort by ID',
 	},
 ];
+

@@ -9,15 +9,54 @@ export async function createAdPreviewRequest(
 	const body = parseAdsJson.call(this, itemIndex, 'Ad preview request') as IDataObject;
 	const hasPin = typeof body.pin_id === 'string' && body.pin_id.trim() !== '';
 	const hasImage = typeof body.image_url === 'string' && body.image_url.trim() !== '';
-	if (hasPin === hasImage) {
-		throw new NodeOperationError(this.getNode(), 'Provide either pin_id or image_url and title', {
-			itemIndex,
-		});
+	const hasShopping =
+		typeof body.catalog_product_group_id === 'string' &&
+		body.catalog_product_group_id.trim() !== '' &&
+		typeof body.creative_type === 'string' &&
+		body.creative_type.trim() !== '';
+	if ([hasPin, hasImage, hasShopping].filter(Boolean).length !== 1) {
+		throw new NodeOperationError(
+			this.getNode(),
+			'Provide exactly one preview source: pin_id, image_url with title, or catalog_product_group_id with creative_type',
+			{ itemIndex },
+		);
 	}
 	if (hasImage && (typeof body.title !== 'string' || !body.title.trim())) {
 		throw new NodeOperationError(this.getNode(), 'title is required when image_url is provided', {
 			itemIndex,
 		});
+	}
+	if (hasShopping) {
+		if (!/^\d+(?:-\d+)*$/.test(body.catalog_product_group_id as string)) {
+			throw new NodeOperationError(this.getNode(), 'catalog_product_group_id must contain numeric segments separated by hyphens', {
+				itemIndex,
+			});
+		}
+		if (
+			!['SHOPPING', 'COLLECTION', 'CAROUSEL'].includes(body.creative_type as string)
+		) {
+			throw new NodeOperationError(
+				this.getNode(),
+				'creative_type must be SHOPPING, COLLECTION, or CAROUSEL for a catalog preview',
+				{ itemIndex },
+			);
+		}
+		if (
+			body.creative_type === 'COLLECTION' &&
+			!(typeof body.hero_pin_id === 'string' && body.hero_pin_id.trim()) &&
+			!(
+				typeof body.hero_image_url === 'string' &&
+				body.hero_image_url.trim() &&
+				typeof body.hero_image_title === 'string' &&
+				body.hero_image_title.trim()
+			)
+		) {
+			throw new NodeOperationError(
+				this.getNode(),
+				'COLLECTION previews require hero_pin_id or both hero_image_url and hero_image_title',
+				{ itemIndex },
+			);
+		}
 	}
 	return {
 		method: 'POST',

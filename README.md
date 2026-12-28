@@ -241,6 +241,23 @@ Dynamic titles endpoints return presigned S3 URLs. **Get Dynamic Titles Upload U
 | Get Bid Floors                        | Retrieve bid floors for a campaign configuration.                                |
 | List Ad Groups by Promotion IDs       | List ad groups associated with promotion IDs with bookmark pagination.           |
 
+### Ads
+
+The Ads resource manages ad entities, returns synchronous ad analytics, and provides ad preview endpoints. Ad previews can use an existing Pin, an image, or a catalog product group. Preview record operations create, list, or delete shareable previews for ad groups.
+
+| Operation                       | Description                                                               |
+| ------------------------------- | ------------------------------------------------------------------------- |
+| Create Ad Preview               | Create a preview from a Pin, image, or catalog product group.             |
+| Create Ad Preview Records       | Create shareable preview records for ad groups.                           |
+| Create Ads                      | Create 1–30 ads in a batch.                                               |
+| Delete Ad Preview Records       | Delete preview records for ad groups.                                     |
+| Get Ad                          | Retrieve one ad.                                                          |
+| Get Ad Analytics                | Retrieve metrics for ads or campaign and Pin pairs.                       |
+| Get Ad Preview Records          | Retrieve active preview records for ad groups.                            |
+| Get Targeting Analytics for Ads | Break down ad analytics by targeting type.                                |
+| List Ads                        | List ads with optional filters and bookmark pagination.                   |
+| Update Ads                      | Update 1–30 ads in a batch.                                               |
+
 ### User Account
 
 The User Account resource covers the authenticated Pinterest account: its details, its analytics, its social graph, and the websites it has claimed.
