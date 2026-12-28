@@ -27,7 +27,7 @@ export async function createAdPreviewRequest(
 		});
 	}
 	if (hasShopping) {
-		if (!/^\\d+$/.test(body.catalog_product_group_id as string)) {
+		if (!/^\d+$/.test(body.catalog_product_group_id as string)) {
 			throw new NodeOperationError(this.getNode(), 'catalog_product_group_id must be numeric', {
 				itemIndex,
 			});
