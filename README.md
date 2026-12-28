@@ -463,6 +463,17 @@ For general workflow guidance, see the [n8n Try it out documentation](https://do
 
 ## 📝 Version history
 
+### `0.5.0`
+
+Adds the **Ad Groups** and **Ads** resources to the Pinterest integration for n8n, bringing the total to 11 resources.
+
+- Adds Ad Group management, synchronous analytics, targeting analytics, and audience sizing.
+- Adds dynamic titles review operations using presigned CSV upload and download URLs.
+- Adds ad management, synchronous analytics, targeting analytics, and ad previews.
+- Adds shareable ad preview records for ad groups, including product group and Collection promotions.
+- Supports bookmark pagination and batch create/update operations for ad groups and ads.
+- Documents beta ad group ID filters and Pinterest Sandbox limitations for dynamic titles operations.
+
 ### `0.4.0`
 
 Adds the **Campaign** and **A/B Test** resources to the Pinterest integration for n8n, bringing the total to 9 resources.
