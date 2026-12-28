@@ -57,7 +57,9 @@ export async function getAdGroupAnalyticsRequest(
 		url: `/ad_accounts/${getAdGroupAdAccountId.call(this, itemIndex)}/ad_groups/analytics`,
 		qs: {
 			...analyticsQuery.call(this, itemIndex),
-			...(this.getNodeParameter('aggregate_report_rows', itemIndex, false) === true && {
+			...((this.getNodeParameter('aggregate_report_rows', itemIndex, false) === true ||
+				(this.getNodeParameter('additionalFields', itemIndex, {}) as IDataObject)
+					.aggregate_report_rows === true) && {
 				aggregate_report_rows: true,
 			}),
 		},
@@ -80,7 +82,9 @@ export async function getAdGroupTargetingAnalyticsRequest(
 		});
 	}
 	qs.targeting_types = targetingTypes.join(',');
-	const additional = this.getNodeParameter('targetingOptions', itemIndex, {}) as IDataObject;
+	const additionalFields = this.getNodeParameter('additionalFields', itemIndex, {}) as IDataObject;
+	const targetingOptions = this.getNodeParameter('targetingOptions', itemIndex, {}) as IDataObject;
+	const additional = { ...additionalFields, ...targetingOptions };
 	const attributionTypes = additional.attribution_types;
 	if (Array.isArray(attributionTypes) && attributionTypes.length) {
 		if (attributionTypes.length > 2) {

@@ -27,19 +27,17 @@ export async function createAdPreviewRequest(
 		});
 	}
 	if (hasShopping) {
-		if (!/^\d+$/.test(body.catalog_product_group_id as string)) {
-			throw new NodeOperationError(this.getNode(), 'catalog_product_group_id must be numeric', {
+		if (!/^\d+(?:-\d+)*$/.test(body.catalog_product_group_id as string)) {
+			throw new NodeOperationError(this.getNode(), 'catalog_product_group_id must contain numeric segments separated by hyphens', {
 				itemIndex,
 			});
 		}
 		if (
-			!['SHOPPING', 'COLLECTION', 'CAROUSEL', 'MAX_WIDTH_COLLECTION'].includes(
-				body.creative_type as string,
-			)
+			!['SHOPPING', 'COLLECTION', 'CAROUSEL'].includes(body.creative_type as string)
 		) {
 			throw new NodeOperationError(
 				this.getNode(),
-				'creative_type must be SHOPPING, COLLECTION, CAROUSEL, or MAX_WIDTH_COLLECTION for a catalog preview',
+				'creative_type must be SHOPPING, COLLECTION, or CAROUSEL for a catalog preview',
 				{ itemIndex },
 			);
 		}
