@@ -148,7 +148,7 @@ export const adGroupsFields: INodeProperties[] = [
 				name: 'ad_group_ids',
 				type: 'string',
 				default: '',
-				description: 'Comma-separated ad group IDs; do not combine with Campaign IDs',
+				description: 'Comma-separated ad group IDs; this beta filter is not available to all users. Do not combine with Campaign IDs.',
 			},
 			{
 				displayName: 'Campaign IDs',

@@ -221,7 +221,7 @@ The Campaign resource manages campaigns for an ad account and provides synchrono
 
 ### Ad Groups
 
-The Ad Groups resource manages ad groups in an ad account, returns synchronous analytics and audience sizing, and supports Pinterest's dynamic titles review flow. List Ad Groups and List Ad Groups by Promotion IDs support bookmark pagination. Create and Update accept batches of 1 to 30 objects; batch results may contain item-level exceptions.
+The Ad Groups resource manages ad groups in an ad account, returns synchronous analytics and audience sizing, and supports Pinterest's dynamic titles review flow. List Ad Groups and List Ad Groups by Promotion IDs support bookmark pagination. The ad_group_ids filter for List Ad Groups is in beta and is not available to all users. Create and Update accept batches of 1 to 30 objects; batch results may contain item-level exceptions.
 
 Dynamic titles endpoints return presigned S3 URLs. **Get Dynamic Titles Upload URL** returns both `upload_url` and `request_id`; upload the review CSV to that URL before using **Process Dynamic Titles CSV** with the request ID. **Get Dynamic Titles CSV Download URL** returns the download URL when a review CSV is available. These dynamic titles endpoints are disabled in Pinterest Sandbox.
 
@@ -243,7 +243,7 @@ Dynamic titles endpoints return presigned S3 URLs. **Get Dynamic Titles Upload U
 
 ### Ads
 
-The Ads resource manages ad entities, returns synchronous ad analytics, and provides ad preview endpoints. Ad previews can use an existing Pin, an image, or a catalog product group. Preview record operations create, list, or delete shareable previews for ad groups.
+The Ads resource manages ad entities, returns synchronous ad analytics, and provides ad preview endpoints. Create Ad Preview can use an existing Pin, an image, or a catalog product group; its catalog preview types are SHOPPING and CAROUSEL, and this endpoint does not support Collection previews. Create Ad Preview Records works from ad groups and supports shareable previews for ad and product group promotions, including Collection ads. The ad_group_ids filter for List Ads is in beta and is not available to all users. Preview record operations create, list, or delete shareable previews for ad groups.
 
 | Operation                       | Description                                                               |
 | ------------------------------- | ------------------------------------------------------------------------- |
