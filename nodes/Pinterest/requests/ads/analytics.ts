@@ -80,7 +80,7 @@ export async function getAdTargetingAnalyticsRequest(
 			itemIndex,
 		});
 	}
-	qs.targeting_types = targetingTypes;
+	qs.targeting_types = targetingTypes.join(',');
 	const additional = this.getNodeParameter('targetingOptions', itemIndex, {}) as IDataObject;
 	for (const key of ['attribution_types', 'sort_columns']) {
 		const value = additional[key];
@@ -93,7 +93,7 @@ export async function getAdTargetingAnalyticsRequest(
 					{ itemIndex },
 				);
 			}
-			qs[key] = value;
+			qs[key] = key === 'attribution_types' ? value.join(',') : value;
 		} else if (typeof value === 'string' && value.trim()) {
 			const values = value
 				.split(',')
@@ -104,7 +104,7 @@ export async function getAdTargetingAnalyticsRequest(
 					itemIndex,
 				});
 			}
-			qs[key] = values;
+			qs[key] = key === 'attribution_types' ? values.join(',') : values;
 		}
 	}
 	if (additional.sort_ascending !== undefined) qs.sort_ascending = additional.sort_ascending;

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pinterest Release Pipeline"
+  short_description: "Validate Pinterest npm release readiness"
+  default_prompt: "Use $pinterest-release-pipeline to check this repo before release."
+

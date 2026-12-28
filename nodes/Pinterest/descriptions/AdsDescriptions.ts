@@ -37,7 +37,7 @@ export const adsFields: INodeProperties[] = [
 			{
 				name: 'Create Ad Preview',
 				value: 'createPreview',
-				description: 'Create a preview from an existing Pin or image',
+				description: 'Create a preview from a Pin, image, or catalog product group',
 				action: 'Create an ad preview',
 			},
 			{
@@ -117,7 +117,7 @@ export const adsFields: INodeProperties[] = [
 		default: '{\n  "pin_id": ""\n}',
 		required: true,
 		displayOptions: { show: show('createPreview') },
-		description: 'Pin preview: pin_id. Image preview: image_url and title.',
+		description: 'Pin preview: pin_id. Image preview: image_url and title. Catalog preview: catalog_product_group_id and creative_type; COLLECTION also needs hero_pin_id or hero_image_url and hero_image_title.',
 	},
 	// ----------------------------------
 	//              ads:list

@@ -45,7 +45,6 @@ function analyticsQuery(this: IExecuteFunctions, itemIndex: number): IDataObject
 	]) {
 		if (additional[key] !== undefined && additional[key] !== '') qs[key] = additional[key];
 	}
-	if (additional.aggregate_report_rows === true) qs.aggregate_report_rows = true;
 	return qs;
 }
 
@@ -56,7 +55,12 @@ export async function getAdGroupAnalyticsRequest(
 	return {
 		method: 'GET',
 		url: `/ad_accounts/${getAdGroupAdAccountId.call(this, itemIndex)}/ad_groups/analytics`,
-		qs: analyticsQuery.call(this, itemIndex),
+		qs: {
+			...analyticsQuery.call(this, itemIndex),
+			...(this.getNodeParameter('aggregate_report_rows', itemIndex, false) === true && {
+				aggregate_report_rows: true,
+			}),
+		},
 		arrayFormat: 'repeat',
 	};
 }
@@ -66,7 +70,6 @@ export async function getAdGroupTargetingAnalyticsRequest(
 	itemIndex: number,
 ): Promise<IHttpRequestOptions> {
 	const qs = analyticsQuery.call(this, itemIndex);
-	delete qs.aggregate_report_rows;
 	const targetingTypes = this.getNodeParameter('targeting_types', itemIndex, []) as string[];
 	if (!targetingTypes.length) {
 		throw new NodeOperationError(this.getNode(), 'Targeting Types are required', { itemIndex });
@@ -77,7 +80,7 @@ export async function getAdGroupTargetingAnalyticsRequest(
 		});
 	}
 	qs.targeting_types = targetingTypes.join(',');
-	const additional = this.getNodeParameter('additionalFields', itemIndex, {}) as IDataObject;
+	const additional = this.getNodeParameter('targetingOptions', itemIndex, {}) as IDataObject;
 	const attributionTypes = additional.attribution_types;
 	if (Array.isArray(attributionTypes) && attributionTypes.length) {
 		if (attributionTypes.length > 2) {
@@ -89,7 +92,7 @@ export async function getAdGroupTargetingAnalyticsRequest(
 				},
 			);
 		}
-		qs.attribution_types = attributionTypes;
+		qs.attribution_types = attributionTypes.join(',');
 	}
 	for (const key of ['sort_columns']) {
 		const value = additional[key];
@@ -113,3 +116,4 @@ export async function getAdGroupTargetingAnalyticsRequest(
 		arrayFormat: 'repeat',
 	};
 }
+
