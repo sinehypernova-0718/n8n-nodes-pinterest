@@ -32,4 +32,3 @@ For a readiness review, run appropriate non-mutating inspections and checks, inc
 ## Report
 
 Summarize the readiness gates as pass, blocked, or unverified. Separate local evidence from settings that require npm or GitHub access. Call out concrete release blockers first, then the exact next action needed for each. Do not claim OIDC is configured merely because the workflow requests an ID token, and do not claim a release is ready while a required setting or check remains unverified.
-
