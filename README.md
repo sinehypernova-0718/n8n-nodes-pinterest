@@ -243,7 +243,7 @@ Dynamic titles endpoints return presigned S3 URLs. **Get Dynamic Titles Upload U
 
 ### Ads
 
-The Ads resource manages ad entities, returns synchronous ad analytics, and provides ad preview endpoints. Ad previews can use an existing Pin, an image, or a catalog product group; catalog previews support SHOPPING and CAROUSEL creative types; Collection previews are not supported. The ad_group_ids filter for List Ads is in beta and is not available to all users. Preview record operations create, list, or delete shareable previews for ad groups.
+The Ads resource manages ad entities, returns synchronous ad analytics, and provides ad preview endpoints. Create Ad Preview can use an existing Pin, an image, or a catalog product group; its catalog preview types are SHOPPING and CAROUSEL, and this endpoint does not support Collection previews. Create Ad Preview Records works from ad groups and supports shareable previews for ad and product group promotions, including Collection ads. The ad_group_ids filter for List Ads is in beta and is not available to all users. Preview record operations create, list, or delete shareable previews for ad groups.
 
 | Operation                       | Description                                                               |
 | ------------------------------- | ------------------------------------------------------------------------- |
