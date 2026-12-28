@@ -12,6 +12,7 @@ import {
 	abTestFields,
 	adAccountFields,
 	adGroupsFields,
+	adsFields,
 	boardFields,
 	campaignFields,
 	entityHistoryFields,
@@ -36,6 +37,16 @@ import {
 	processDynamicTitlesCsvRequest,
 	getAdGroupBidFloorsRequest,
 	listAdGroupsByPromotionIdsRequest,
+	listAdsRequest,
+	getAdRequest,
+	createAdsRequest,
+	updateAdsRequest,
+	getAdAnalyticsRequest,
+	getAdTargetingAnalyticsRequest,
+	createAdPreviewRequest,
+	createAdPreviewRecordsRequest,
+	getAdPreviewRecordsRequest,
+	deleteAdPreviewRecordsRequest,
 	listCampaignsRequest,
 	createCampaignsRequest,
 	updateCampaignsRequest,
@@ -1024,6 +1035,10 @@ export class Pinterest implements INodeType {
 						value: 'abTest',
 					},
 					{
+						name: 'Ad',
+						value: 'ads',
+					},
+					{
 						name: 'Ad Account',
 						value: 'adAccount',
 					},
@@ -1065,6 +1080,7 @@ export class Pinterest implements INodeType {
 			...pinFields,
 			...adAccountFields,
 			...adGroupsFields,
+			...adsFields,
 			...campaignFields,
 			...abTestFields,
 			...boardFields,
@@ -1184,6 +1200,46 @@ export class Pinterest implements INodeType {
 								throw new NodeOperationError(
 									this.getNode(),
 									`The Ad Groups operation "${operation}" is not implemented yet`,
+									{ itemIndex: i },
+								);
+						}
+						break;
+					case 'ads':
+						switch (operation) {
+							case 'createPreview':
+								requestOptions = await createAdPreviewRequest.call(this, i);
+								break;
+							case 'list':
+								requestOptions = await listAdsRequest.call(this, i);
+								break;
+							case 'create':
+								requestOptions = await createAdsRequest.call(this, i);
+								break;
+							case 'update':
+								requestOptions = await updateAdsRequest.call(this, i);
+								break;
+							case 'getAnalytics':
+								requestOptions = await getAdAnalyticsRequest.call(this, i);
+								break;
+							case 'getTargetingAnalytics':
+								requestOptions = await getAdTargetingAnalyticsRequest.call(this, i);
+								break;
+							case 'get':
+								requestOptions = await getAdRequest.call(this, i);
+								break;
+							case 'createPreviewRecords':
+								requestOptions = await createAdPreviewRecordsRequest.call(this, i);
+								break;
+							case 'getPreviewRecords':
+								requestOptions = await getAdPreviewRecordsRequest.call(this, i);
+								break;
+							case 'deletePreviewRecords':
+								requestOptions = await deleteAdPreviewRecordsRequest.call(this, i);
+								break;
+							default:
+								throw new NodeOperationError(
+									this.getNode(),
+									`The Ads operation "${operation}" is not implemented yet`,
 									{ itemIndex: i },
 								);
 						}
@@ -1481,6 +1537,13 @@ export class Pinterest implements INodeType {
 							requestOptions,
 							i,
 							listAdGroupsRequest,
+						);
+					} else if (resource === 'ads' && operation === 'list') {
+						responseData = await collectAdAccountPages.call(
+							this,
+							requestOptions,
+							i,
+							listAdsRequest,
 						);
 					} else if (resource === 'adGroup' && operation === 'listByPromotionIds') {
 						responseData = await collectAdAccountPages.call(

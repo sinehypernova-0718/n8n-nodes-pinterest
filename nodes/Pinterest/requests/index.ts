@@ -15,6 +15,18 @@ export {
 	listAdGroupsByPromotionIdsRequest,
 } from './adGroup';
 export {
+	listAdsRequest,
+	getAdRequest,
+	createAdsRequest,
+	updateAdsRequest,
+	getAdAnalyticsRequest,
+	getAdTargetingAnalyticsRequest,
+	createAdPreviewRequest,
+	createAdPreviewRecordsRequest,
+	getAdPreviewRecordsRequest,
+	deleteAdPreviewRecordsRequest,
+} from './ads';
+export {
 	listAdAccountsRequest,
 	createAdAccountRequest,
 	getAdAccountRequest,
