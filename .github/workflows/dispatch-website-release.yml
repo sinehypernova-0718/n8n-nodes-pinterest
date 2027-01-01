@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 1
 
       - name: Dispatch release context to the website repository
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           github-token: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
           script: |
